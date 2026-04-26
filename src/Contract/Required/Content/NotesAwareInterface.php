@@ -1,0 +1,10 @@
+<?php declare(strict_types=1);
+
+namespace Danilovl\EntityTraitsBundle\Contract\Required\Content;
+
+interface NotesAwareInterface
+{
+    public function getNotes(): string;
+
+    public function setNotes(string $notes): static;
+}

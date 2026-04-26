@@ -1,0 +1,75 @@
+{
+    "name": "danilovl/entity-traits-bundle",
+    "type": "symfony-bundle",
+    "description": "Symfony bundle providing reusable Doctrine ORM entity traits, interfaces, listeners and validators to eliminate Entity boilerplate.",
+    "keywords": [
+        "symfony",
+        "symfony-bundle",
+        "doctrine",
+        "orm",
+        "traits",
+        "entity",
+        "timestampable",
+        "blameable",
+        "sluggable",
+        "soft-delete"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Vladimir Danilov"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Danilovl\\EntityTraitsBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Danilovl\\EntityTraitsBundle\\Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "php": "^8.5",
+        "ext-ctype": "*",
+        "ext-mbstring": "*",
+        "doctrine/dbal": "^4.0",
+        "psr/clock": "^1.0",
+        "symfony/clock": "^8.0",
+        "symfony/config": "^8.0",
+        "symfony/dependency-injection": "^8.0",
+        "symfony/http-kernel": "^8.0",
+        "symfony/security-bundle": "^8.0",
+        "symfony/security-core": "^8.0",
+        "symfony/string": "^8.0",
+        "symfony/uid": "^8.0",
+        "symfony/validator": "^8.0"
+    },
+    "require-dev": {
+        "doctrine/orm": "^3.0.0",
+        "doctrine/persistence": "^4.0.0",
+        "friendsofphp/php-cs-fixer": "^3.92.5",
+        "phpstan/extension-installer": "^1.4.3",
+        "phpstan/phpstan": "^2.1.33",
+        "phpstan/phpstan-symfony": "^2.0.9",
+        "phpunit/phpunit": "^12.5.5",
+        "symfony/framework-bundle": "^8.0",
+        "symfony/http-foundation": "^8.0",
+        "symfony/intl": "^8.0",
+        "symfony/yaml": "^8.0"
+    },
+    "scripts": {
+        "tests": "vendor/bin/phpunit tests",
+        "phpstan": "phpstan analyse -c phpstan.neon src tests --no-progress",
+        "phpstan-generate-baseline": "@php vendor/bin/phpstan analyse --level 9  --configuration phpstan.neon  src/ tests/ --generate-baseline",
+        "cs-fixer": "vendor/bin/php-cs-fixer fix --allow-risky=yes",
+        "cs-fixer-check": "vendor/bin/php-cs-fixer fix --dry-run --allow-risky=yes"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "phpstan/extension-installer": true
+        }
+    }
+}
