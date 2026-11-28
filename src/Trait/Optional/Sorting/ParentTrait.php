@@ -55,7 +55,8 @@ trait ParentTrait
 
     public function addChild(self $child): static
     {
-        if (!$this->getChildren()->contains($child)) {
+        $contains = $this->getChildren()->contains($child);
+        if (!$contains) {
             $this->children->add($child);
             $child->setParent($this);
         }
@@ -65,7 +66,8 @@ trait ParentTrait
 
     public function removeChild(self $child): static
     {
-        if ($this->getChildren()->removeElement($child)) {
+        $removed = $this->getChildren()->removeElement($child);
+        if ($removed) {
             if ($child->getParent() === $this) {
                 $child->setParent(null);
             }

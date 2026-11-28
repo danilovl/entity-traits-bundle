@@ -11,15 +11,11 @@ use Symfony\Component\Validator\Exception\{
     UnexpectedValueException};
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
+use Generator;
 
 /** @extends ConstraintValidatorTestCase<HexColorValidator> */
 final class HexColorValidatorTest extends ConstraintValidatorTestCase
 {
-    protected function createValidator(): HexColorValidator
-    {
-        return new HexColorValidator;
-    }
-
     public function testNullPassesSilently(): void
     {
         $this->validator->validate(null, new HexColor);
@@ -32,35 +28,11 @@ final class HexColorValidatorTest extends ConstraintValidatorTestCase
         $this->assertNoViolation();
     }
 
-    /**
-     * @return iterable<array{string}>
-     */
-    public static function provideValidValuesCases(): iterable
-    {
-        yield ['#000000'];
-        yield ['#FFFFFF'];
-        yield ['#1A2B3C'];
-        yield ['#abc'];
-        yield ['#ABCDEF'];
-    }
-
     #[DataProvider('provideValidValuesCases')]
     public function testValidValues(string $value): void
     {
         $this->validator->validate($value, new HexColor);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{string}>
-     */
-    public static function provideInvalidValuesCases(): iterable
-    {
-        yield ['000000']; // missing #
-        yield ['#GGG'];   // non-hex
-        yield ['#12'];    // too short
-        yield ['#1234567']; // too long
-        yield ['blue'];
     }
 
     #[DataProvider('provideInvalidValuesCases')]
@@ -90,5 +62,34 @@ final class HexColorValidatorTest extends ConstraintValidatorTestCase
     {
         $this->expectException(UnexpectedTypeException::class);
         $this->validator->validate('#fff', new NotBlank);
+    }
+
+    /**
+     * @return Generator<array-key, array{string}>
+     */
+    public static function provideValidValuesCases(): Generator
+    {
+        yield ['#000000'];
+        yield ['#FFFFFF'];
+        yield ['#1A2B3C'];
+        yield ['#abc'];
+        yield ['#ABCDEF'];
+    }
+
+    /**
+     * @return Generator<array-key, array{string}>
+     */
+    public static function provideInvalidValuesCases(): Generator
+    {
+        yield ['000000']; // missing #
+        yield ['#GGG'];   // non-hex
+        yield ['#12'];    // too short
+        yield ['#1234567']; // too long
+        yield ['blue'];
+    }
+
+    protected function createValidator(): HexColorValidator
+    {
+        return new HexColorValidator;
     }
 }

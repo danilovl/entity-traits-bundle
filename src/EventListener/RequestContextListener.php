@@ -44,7 +44,8 @@ final readonly class RequestContextListener
         $entity = $args->getObject();
 
         if ($entity instanceof IpAddressAwareOptional || $entity instanceof IpAddressAwareRequired) {
-            if (!$this->hasIpAddress($entity)) {
+            $hasIpAddress = $this->hasIpAddress($entity);
+            if (!$hasIpAddress) {
                 $ip = $request->getClientIp();
                 if ($ip !== null) {
                     $entity->setIpAddress($ip);
@@ -53,7 +54,8 @@ final readonly class RequestContextListener
         }
 
         if ($entity instanceof UserAgentAwareOptional || $entity instanceof UserAgentAwareRequired) {
-            if (!$this->hasUserAgent($entity)) {
+            $hasUserAgent = $this->hasUserAgent($entity);
+            if (!$hasUserAgent) {
                 $userAgent = $request->headers->get('User-Agent');
                 if ($userAgent !== null) {
                     $entity->setUserAgent(mb_substr($userAgent, 0, $this->userAgentMaxLength));

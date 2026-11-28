@@ -18,7 +18,5 @@ use Attribute;
 #[Attribute(Attribute::TARGET_CLASS | Attribute::TARGET_PROPERTY)]
 final class AutoIdentifier
 {
-    public function __construct(
-        public string $property = 'id',
-    ) {}
+    public function __construct(public string $property = 'id') {}
 }

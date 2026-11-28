@@ -64,7 +64,8 @@ final class LastLoginAtListenerTest extends TestCase
 
     private function event(object $user): LoginSuccessEvent
     {
-        $passport = new SelfValidatingPassport(new UserBadge('user', static fn () => $user));
+        $userBadge = new UserBadge('user', static fn () => $user);
+        $passport = new SelfValidatingPassport($userBadge);
         $authenticator = new class() implements AuthenticatorInterface {
             public function supports(Request $request): ?bool
             {

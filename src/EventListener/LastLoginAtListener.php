@@ -42,8 +42,9 @@ final readonly class LastLoginAtListener
         }
 
         $now = DateTimeImmutable::createFromInterface($this->clock->now());
+        $isThrottled = $this->throttleSeconds > 0 && $this->isWithinThrottle($user, $now);
 
-        if ($this->throttleSeconds > 0 && $this->isWithinThrottle($user, $now)) {
+        if ($isThrottled) {
             return;
         }
 

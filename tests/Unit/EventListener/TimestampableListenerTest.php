@@ -18,39 +18,49 @@ final class TimestampableListenerTest extends TestCase
 {
     public function testPrePersistSetsBothCreatedAndUpdated(): void
     {
-        $clock = new MockClock(new DateTimeImmutable('2026-04-25 10:00:00', new DateTimeZone('UTC')));
+        $dateTimeImmutable = new DateTimeImmutable('2026-04-25 10:00:00', new DateTimeZone('UTC'));
+        $clock = new MockClock($dateTimeImmutable);
         $listener = new TimestampableListener($this->config(), $clock);
         $entity = new FixtureTimestampable;
 
         $listener->prePersist($this->args($entity));
+        $dateTimeImmutable = new DateTimeImmutable('2026-04-25 10:00:00', new DateTimeZone('UTC'));
 
-        self::assertEquals(new DateTimeImmutable('2026-04-25 10:00:00', new DateTimeZone('UTC')), $entity->getCreatedAt());
-        self::assertEquals(new DateTimeImmutable('2026-04-25 10:00:00', new DateTimeZone('UTC')), $entity->getUpdatedAt());
+        self::assertEquals($dateTimeImmutable, $entity->getCreatedAt());
+        $dateTimeImmutable = new DateTimeImmutable('2026-04-25 10:00:00', new DateTimeZone('UTC'));
+        self::assertEquals($dateTimeImmutable, $entity->getUpdatedAt());
     }
 
     public function testPrePersistKeepsExistingCreatedAt(): void
     {
-        $clock = new MockClock(new DateTimeImmutable('2026-04-25 10:00:00', new DateTimeZone('UTC')));
+        $dateTimeImmutable = new DateTimeImmutable('2026-04-25 10:00:00', new DateTimeZone('UTC'));
+        $clock = new MockClock($dateTimeImmutable);
         $listener = new TimestampableListener($this->config(), $clock);
         $entity = new FixtureTimestampable;
-        $entity->setCreatedAt(new DateTimeImmutable('2020-01-01 00:00:00', new DateTimeZone('UTC')));
+        $dateTimeImmutable = new DateTimeImmutable('2020-01-01 00:00:00', new DateTimeZone('UTC'));
+        $entity->setCreatedAt($dateTimeImmutable);
 
         $listener->prePersist($this->args($entity));
+        $dateTimeImmutable = new DateTimeImmutable('2020-01-01 00:00:00', new DateTimeZone('UTC'));
 
-        self::assertEquals(new DateTimeImmutable('2020-01-01 00:00:00', new DateTimeZone('UTC')), $entity->getCreatedAt());
+        self::assertEquals($dateTimeImmutable, $entity->getCreatedAt());
     }
 
     public function testPreUpdateSetsUpdatedAtOnly(): void
     {
-        $clock = new MockClock(new DateTimeImmutable('2026-04-25 10:00:00', new DateTimeZone('UTC')));
+        $dateTimeImmutable = new DateTimeImmutable('2026-04-25 10:00:00', new DateTimeZone('UTC'));
+        $clock = new MockClock($dateTimeImmutable);
         $listener = new TimestampableListener($this->config(), $clock);
         $entity = new FixtureTimestampable;
-        $entity->setCreatedAt(new DateTimeImmutable('2020-01-01 00:00:00', new DateTimeZone('UTC')));
+        $dateTimeImmutable = new DateTimeImmutable('2020-01-01 00:00:00', new DateTimeZone('UTC'));
+        $entity->setCreatedAt($dateTimeImmutable);
 
         $listener->preUpdate($this->args($entity));
+        $dateTimeImmutable = new DateTimeImmutable('2020-01-01 00:00:00', new DateTimeZone('UTC'));
 
-        self::assertEquals(new DateTimeImmutable('2020-01-01 00:00:00', new DateTimeZone('UTC')), $entity->getCreatedAt());
-        self::assertEquals(new DateTimeImmutable('2026-04-25 10:00:00', new DateTimeZone('UTC')), $entity->getUpdatedAt());
+        self::assertEquals($dateTimeImmutable, $entity->getCreatedAt());
+        $dateTimeImmutable = new DateTimeImmutable('2026-04-25 10:00:00', new DateTimeZone('UTC'));
+        self::assertEquals($dateTimeImmutable, $entity->getUpdatedAt());
     }
 
     public function testTimestampsAreInConfiguredTimezone(): void
@@ -65,7 +75,8 @@ final class TimestampableListenerTest extends TestCase
 
         $createdAt = $entity->getCreatedAt();
         self::assertNotNull($createdAt);
-        self::assertSame('Europe/Berlin', $createdAt->getTimezone()->getName());
+        $name = $createdAt->getTimezone()->getName();
+        self::assertSame('Europe/Berlin', $name);
         // Berlin is UTC+2 in summer — same instant, different offset
         self::assertSame('2026-04-25T12:00:00+02:00', $createdAt->format(DateTimeInterface::ATOM));
     }

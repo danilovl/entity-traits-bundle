@@ -30,6 +30,7 @@ use Danilovl\EntityTraitsBundle\Validator\{
     VatNumberValidator
 };
 use Symfony\Component\Validator\Validator\ValidatorInterface;
+use Generator;
 
 /**
  * Verifies that every Constraint declared by this bundle has its validator
@@ -38,24 +39,6 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
  */
 final class ValidatorRegistrationTest extends AbstractFunctionalTestCase
 {
-    /**
-     * @return iterable<array{class-string}>
-     */
-    public static function validatorServicesProvider(): iterable
-    {
-        yield [HexColorValidator::class];
-        yield [LatitudeRangeValidator::class];
-        yield [LongitudeRangeValidator::class];
-        yield [IbanValidator::class];
-        yield [VatNumberValidator::class];
-        yield [IsbnValidator::class];
-        yield [BarcodeValidator::class];
-        yield [CurrencyValidator::class];
-        yield [CountryValidator::class];
-        yield [LocaleValidator::class];
-        yield [TimezoneValidator::class];
-    }
-
     /**
      * @param class-string $serviceId
      */
@@ -68,7 +51,7 @@ final class ValidatorRegistrationTest extends AbstractFunctionalTestCase
         self::assertInstanceOf($serviceId, $container->get($serviceId));
     }
 
-    public function testValidatorPipelineDispatchesHexColorConstraint(): void
+    public function testPipelineValidatesHexColor(): void
     {
         $container = self::bootBundleKernel();
         /** @var ValidatorInterface $validator */
@@ -81,7 +64,7 @@ final class ValidatorRegistrationTest extends AbstractFunctionalTestCase
         self::assertGreaterThan(0, $violations->count());
     }
 
-    public function testValidatorPipelineDispatchesIbanConstraint(): void
+    public function testPipelineValidatesIban(): void
     {
         $container = self::bootBundleKernel();
         /** @var ValidatorInterface $validator */
@@ -94,7 +77,7 @@ final class ValidatorRegistrationTest extends AbstractFunctionalTestCase
         self::assertGreaterThan(0, $violations->count());
     }
 
-    public function testValidatorPipelineDispatchesIsbnConstraint(): void
+    public function testPipelineValidatesIsbn(): void
     {
         $container = self::bootBundleKernel();
         /** @var ValidatorInterface $validator */
@@ -107,7 +90,7 @@ final class ValidatorRegistrationTest extends AbstractFunctionalTestCase
         self::assertGreaterThan(0, $violations->count());
     }
 
-    public function testValidatorPipelineDispatchesBarcodeConstraint(): void
+    public function testPipelineValidatesBarcode(): void
     {
         $container = self::bootBundleKernel();
         /** @var ValidatorInterface $validator */
@@ -117,7 +100,7 @@ final class ValidatorRegistrationTest extends AbstractFunctionalTestCase
         self::assertCount(0, $violations);
     }
 
-    public function testValidatorPipelineDispatchesCurrencyCountryLocaleTimezone(): void
+    public function testPipelineValidatesLocaleConstraints(): void
     {
         $container = self::bootBundleKernel();
         /** @var ValidatorInterface $validator */
@@ -127,31 +110,54 @@ final class ValidatorRegistrationTest extends AbstractFunctionalTestCase
         self::assertCount(0, $validator->validate('DE', [new Country]));
         self::assertCount(0, $validator->validate('en_US', [new Locale]));
         self::assertCount(0, $validator->validate('UTC', [new Timezone]));
+        $count = $validator->validate('XYZ', [new Currency])->count();
 
-        self::assertGreaterThan(0, $validator->validate('XYZ', [new Currency])->count());
-        self::assertGreaterThan(0, $validator->validate('XX', [new Country])->count());
+        self::assertGreaterThan(0, $count);
+        $count = $validator->validate('XX', [new Country])->count();
+        self::assertGreaterThan(0, $count);
     }
 
-    public function testValidatorPipelineDispatchesGeoConstraints(): void
+    public function testPipelineValidatesGeo(): void
     {
         $container = self::bootBundleKernel();
         /** @var ValidatorInterface $validator */
         $validator = $container->get(ValidatorInterface::class);
 
         self::assertCount(0, $validator->validate(45.0, [new LatitudeRange]));
-        self::assertGreaterThan(0, $validator->validate(91.0, [new LatitudeRange])->count());
+        $count = $validator->validate(91.0, [new LatitudeRange])->count();
+        self::assertGreaterThan(0, $count);
 
         self::assertCount(0, $validator->validate(150.0, [new LongitudeRange]));
-        self::assertGreaterThan(0, $validator->validate(181.0, [new LongitudeRange])->count());
+        $count = $validator->validate(181.0, [new LongitudeRange])->count();
+        self::assertGreaterThan(0, $count);
     }
 
-    public function testValidatorPipelineDispatchesVatNumberConstraint(): void
+    public function testPipelineValidatesVatNumber(): void
     {
         $container = self::bootBundleKernel();
         /** @var ValidatorInterface $validator */
         $validator = $container->get(ValidatorInterface::class);
 
         self::assertCount(0, $validator->validate('DE123456789', [new VatNumber]));
-        self::assertGreaterThan(0, $validator->validate('ZZ123456789', [new VatNumber])->count());
+        $count = $validator->validate('ZZ123456789', [new VatNumber])->count();
+        self::assertGreaterThan(0, $count);
+    }
+
+    /**
+     * @return Generator<array-key, array{class-string}>
+     */
+    public static function validatorServicesProvider(): Generator
+    {
+        yield [HexColorValidator::class];
+        yield [LatitudeRangeValidator::class];
+        yield [LongitudeRangeValidator::class];
+        yield [IbanValidator::class];
+        yield [VatNumberValidator::class];
+        yield [IsbnValidator::class];
+        yield [BarcodeValidator::class];
+        yield [CurrencyValidator::class];
+        yield [CountryValidator::class];
+        yield [LocaleValidator::class];
+        yield [TimezoneValidator::class];
     }
 }

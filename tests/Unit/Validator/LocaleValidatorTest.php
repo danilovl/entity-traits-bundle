@@ -13,31 +13,15 @@ use Symfony\Component\Validator\Exception\{
 };
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
+use Generator;
 
 /** @extends ConstraintValidatorTestCase<LocaleValidator> */
 final class LocaleValidatorTest extends ConstraintValidatorTestCase
 {
-    protected function createValidator(): LocaleValidator
-    {
-        return new LocaleValidator;
-    }
-
     public function testNullPassesSilently(): void
     {
         $this->validator->validate(null, new Locale);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{string}>
-     */
-    public static function provideValidLocaleCases(): iterable
-    {
-        yield ['en'];
-        yield ['en_US'];
-        yield ['en-GB']; // BCP-47 dash
-        yield ['fr_FR'];
-        yield ['de'];
     }
 
     #[DataProvider('provideValidLocaleCases')]
@@ -65,5 +49,22 @@ final class LocaleValidatorTest extends ConstraintValidatorTestCase
     {
         $this->expectException(UnexpectedTypeException::class);
         $this->validator->validate('en', new NotBlank);
+    }
+
+    /**
+     * @return Generator<array-key, array{string}>
+     */
+    public static function provideValidLocaleCases(): Generator
+    {
+        yield ['en'];
+        yield ['en_US'];
+        yield ['en-GB']; // BCP-47 dash
+        yield ['fr_FR'];
+        yield ['de'];
+    }
+
+    protected function createValidator(): LocaleValidator
+    {
+        return new LocaleValidator;
     }
 }

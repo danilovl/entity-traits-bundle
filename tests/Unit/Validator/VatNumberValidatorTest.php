@@ -11,31 +11,15 @@ use Symfony\Component\Validator\Exception\{
     UnexpectedValueException};
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
+use Generator;
 
 /** @extends ConstraintValidatorTestCase<VatNumberValidator> */
 final class VatNumberValidatorTest extends ConstraintValidatorTestCase
 {
-    protected function createValidator(): VatNumberValidator
-    {
-        return new VatNumberValidator;
-    }
-
     public function testNullPassesSilently(): void
     {
         $this->validator->validate(null, new VatNumber);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{string}>
-     */
-    public static function provideValidVatCases(): iterable
-    {
-        yield ['DE123456789'];
-        yield ['BE0123456789'];
-        yield ['FR12345678901'];
-        yield ['NL123456789B01'];
-        yield ['ATU12345678'];
     }
 
     #[DataProvider('provideValidVatCases')]
@@ -43,17 +27,6 @@ final class VatNumberValidatorTest extends ConstraintValidatorTestCase
     {
         $this->validator->validate($vat, new VatNumber);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{string}>
-     */
-    public static function provideInvalidVatCases(): iterable
-    {
-        yield 'unknown country' => ['ZZ123456789'];
-        yield 'too short' => ['DE'];
-        yield 'wrong DE length' => ['DE12345'];
-        yield 'wrong NL format' => ['NL123456789X01'];
     }
 
     #[DataProvider('provideInvalidVatCases')]
@@ -81,5 +54,33 @@ final class VatNumberValidatorTest extends ConstraintValidatorTestCase
     {
         $this->expectException(UnexpectedTypeException::class);
         $this->validator->validate('DE123456789', new NotBlank);
+    }
+
+    /**
+     * @return Generator<array-key, array{string}>
+     */
+    public static function provideValidVatCases(): Generator
+    {
+        yield ['DE123456789'];
+        yield ['BE0123456789'];
+        yield ['FR12345678901'];
+        yield ['NL123456789B01'];
+        yield ['ATU12345678'];
+    }
+
+    /**
+     * @return Generator<array-key, array{string}>
+     */
+    public static function provideInvalidVatCases(): Generator
+    {
+        yield 'unknown country' => ['ZZ123456789'];
+        yield 'too short' => ['DE'];
+        yield 'wrong DE length' => ['DE12345'];
+        yield 'wrong NL format' => ['NL123456789X01'];
+    }
+
+    protected function createValidator(): VatNumberValidator
+    {
+        return new VatNumberValidator;
     }
 }

@@ -11,31 +11,15 @@ use Symfony\Component\Validator\Exception\{
     UnexpectedValueException};
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
+use Generator;
 
 /** @extends ConstraintValidatorTestCase<LongitudeRangeValidator> */
 final class LongitudeRangeValidatorTest extends ConstraintValidatorTestCase
 {
-    protected function createValidator(): LongitudeRangeValidator
-    {
-        return new LongitudeRangeValidator;
-    }
-
     public function testNullPassesSilently(): void
     {
         $this->validator->validate(null, new LongitudeRange);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{int|float|string}>
-     */
-    public static function provideValidValuesCases(): iterable
-    {
-        yield [0];
-        yield [-180];
-        yield [180];
-        yield [123.45];
-        yield ['-67.89'];
     }
 
     #[DataProvider('provideValidValuesCases')]
@@ -43,16 +27,6 @@ final class LongitudeRangeValidatorTest extends ConstraintValidatorTestCase
     {
         $this->validator->validate($value, new LongitudeRange);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{int|float}>
-     */
-    public static function provideOutOfRangeCases(): iterable
-    {
-        yield [-180.01];
-        yield [180.01];
-        yield [360];
     }
 
     #[DataProvider('provideOutOfRangeCases')]
@@ -74,5 +48,32 @@ final class LongitudeRangeValidatorTest extends ConstraintValidatorTestCase
     {
         $this->expectException(UnexpectedTypeException::class);
         $this->validator->validate(0, new NotBlank);
+    }
+
+    /**
+     * @return Generator<array-key, array{int|float|string}>
+     */
+    public static function provideValidValuesCases(): Generator
+    {
+        yield [0];
+        yield [-180];
+        yield [180];
+        yield [123.45];
+        yield ['-67.89'];
+    }
+
+    /**
+     * @return Generator<array-key, array{int|float}>
+     */
+    public static function provideOutOfRangeCases(): Generator
+    {
+        yield [-180.01];
+        yield [180.01];
+        yield [360];
+    }
+
+    protected function createValidator(): LongitudeRangeValidator
+    {
+        return new LongitudeRangeValidator;
     }
 }

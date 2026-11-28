@@ -15,10 +15,12 @@ final class ActiveFilter extends SQLFilter
     public function addFilterConstraint(ClassMetadata $targetEntity, string $targetTableAlias): string
     {
         $reflection = $targetEntity->getReflectionClass();
+        $implementsInterface = $reflection->implementsInterface(ActiveAwareOptional::class);
+        $implementsRequiredInterface = $reflection->implementsInterface(ActiveAwareRequired::class);
 
         if (
-            !$reflection->implementsInterface(ActiveAwareOptional::class)
-            && !$reflection->implementsInterface(ActiveAwareRequired::class)
+            !$implementsInterface
+            && !$implementsRequiredInterface
         ) {
             return '';
         }

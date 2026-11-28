@@ -11,31 +11,15 @@ use Symfony\Component\Validator\Exception\{
     UnexpectedValueException};
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
+use Generator;
 
 /** @extends ConstraintValidatorTestCase<LatitudeRangeValidator> */
 final class LatitudeRangeValidatorTest extends ConstraintValidatorTestCase
 {
-    protected function createValidator(): LatitudeRangeValidator
-    {
-        return new LatitudeRangeValidator;
-    }
-
     public function testNullPassesSilently(): void
     {
         $this->validator->validate(null, new LatitudeRange);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{int|float|string}>
-     */
-    public static function provideValidValuesCases(): iterable
-    {
-        yield [0];
-        yield [-90];
-        yield [90];
-        yield [45.5];
-        yield ['-12.34'];
     }
 
     #[DataProvider('provideValidValuesCases')]
@@ -43,17 +27,6 @@ final class LatitudeRangeValidatorTest extends ConstraintValidatorTestCase
     {
         $this->validator->validate($value, new LatitudeRange);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{int|float}>
-     */
-    public static function provideOutOfRangeCases(): iterable
-    {
-        yield [-90.01];
-        yield [90.01];
-        yield [180];
-        yield [-181];
     }
 
     #[DataProvider('provideOutOfRangeCases')]
@@ -75,5 +48,33 @@ final class LatitudeRangeValidatorTest extends ConstraintValidatorTestCase
     {
         $this->expectException(UnexpectedTypeException::class);
         $this->validator->validate(0, new NotBlank);
+    }
+
+    /**
+     * @return Generator<array-key, array{int|float|string}>
+     */
+    public static function provideValidValuesCases(): Generator
+    {
+        yield [0];
+        yield [-90];
+        yield [90];
+        yield [45.5];
+        yield ['-12.34'];
+    }
+
+    /**
+     * @return Generator<array-key, array{int|float}>
+     */
+    public static function provideOutOfRangeCases(): Generator
+    {
+        yield [-90.01];
+        yield [90.01];
+        yield [180];
+        yield [-181];
+    }
+
+    protected function createValidator(): LatitudeRangeValidator
+    {
+        return new LatitudeRangeValidator;
     }
 }

@@ -56,14 +56,17 @@ final class TreePathListener
 
         $reflection = new ReflectionObject($entity);
         $pathProperty = $reflection->getProperty($tree->pathProperty);
+        $isInitialized = $pathProperty->isInitialized($entity);
+        $hasPath = $isInitialized && $pathProperty->getValue($entity) !== null;
 
-        if ($pathProperty->isInitialized($entity) && $pathProperty->getValue($entity) !== null) {
+        if ($hasPath) {
             return;
         }
 
         $this->rebuildPath($entity);
+        $isInitialized = $pathProperty->isInitialized($entity);
 
-        $newPath = $pathProperty->isInitialized($entity) ? $pathProperty->getValue($entity) : null;
+        $newPath = $isInitialized ? $pathProperty->getValue($entity) : null;
         if ($newPath === null) {
             return;
         }
@@ -159,7 +162,12 @@ final class TreePathListener
         }
 
         $reflection = new ReflectionClass($entity);
-        while ($reflection !== false && !$reflection->hasProperty($name)) {
+        while ($reflection !== false) {
+            $hasProperty = $reflection->hasProperty($name);
+            if ($hasProperty) {
+                break;
+            }
+
             $reflection = $reflection->getParentClass();
         }
 
@@ -168,7 +176,8 @@ final class TreePathListener
         }
 
         $property = $reflection->getProperty($name);
-        if (!$property->isInitialized($entity)) {
+        $isInitialized = $property->isInitialized($entity);
+        if (!$isInitialized) {
             return null;
         }
 
@@ -178,8 +187,9 @@ final class TreePathListener
     private function resolveTreeAttribute(object $entity): ?Tree
     {
         $reflection = new ReflectionObject($entity);
+        $attributes = $reflection->getAttributes(Tree::class);
 
-        foreach ($reflection->getAttributes(Tree::class) as $attribute) {
+        foreach ($attributes as $attribute) {
             /** @var Tree $instance */
             $instance = $attribute->newInstance();
 

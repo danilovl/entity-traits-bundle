@@ -98,8 +98,9 @@ final readonly class SluggableListener
     private function resolveAutoSlug(object $entity): ?AutoSlug
     {
         $reflection = new ReflectionObject($entity);
+        $attributes = $reflection->getAttributes(AutoSlug::class);
 
-        foreach ($reflection->getAttributes(AutoSlug::class) as $attribute) {
+        foreach ($attributes as $attribute) {
             /** @var AutoSlug $instance */
             $instance = $attribute->newInstance();
 
@@ -116,7 +117,8 @@ final readonly class SluggableListener
         }
 
         $reflection = new ReflectionProperty($entity, $field);
-        if (!$reflection->isInitialized($entity)) {
+        $isInitialized = $reflection->isInitialized($entity);
+        if (!$isInitialized) {
             return null;
         }
 
@@ -137,7 +139,8 @@ final readonly class SluggableListener
         $maxAttempts = 100;
 
         while ($maxAttempts-- > 0) {
-            if (!$this->slugTaken($manager, $entity, $candidate)) {
+            $slugTaken = $this->slugTaken($manager, $entity, $candidate);
+            if (!$slugTaken) {
                 return $candidate;
             }
 
@@ -168,7 +171,8 @@ final readonly class SluggableListener
             }
 
             $parameter = 'id_' . $field;
-            $qb->andWhere(sprintf('e.%s != :%s', $field, $parameter));
+            $condition = sprintf('e.%s != :%s', $field, $parameter);
+            $qb->andWhere($condition);
             $qb->setParameter($parameter, $identifierValues[$field]);
         }
 

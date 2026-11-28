@@ -20,6 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\DependencyInjection\{
     ContainerBuilder,
     Definition};
+use Generator;
 
 /**
  * Validates that listener service definitions in the bundle's services.php
@@ -29,22 +30,6 @@ use Symfony\Component\DependencyInjection\{
  */
 final class ListenerTaggingTest extends TestCase
 {
-    /**
-     * @return iterable<array{class-string, list<string>}>
-     */
-    public static function provideListenerHasExpectedDoctrineTagsCases(): iterable
-    {
-        yield [TimestampableListener::class, ['prePersist', 'preUpdate']];
-        yield [BlameableListener::class, ['prePersist', 'preUpdate']];
-        yield [SluggableListener::class, ['prePersist', 'preUpdate']];
-        yield [SoftDeletableListener::class, ['onFlush']];
-        yield [RequestContextListener::class, ['prePersist']];
-        yield [RevisionListener::class, ['onFlush']];
-        yield [TreePathListener::class, ['prePersist', 'preUpdate', 'postPersist']];
-        yield [TagsNormalizationListener::class, ['prePersist', 'preUpdate']];
-        yield [AutoIdentifierListener::class, ['prePersist']];
-    }
-
     /**
      * @param list<string> $expectedEvents
      */
@@ -60,7 +45,7 @@ final class ListenerTaggingTest extends TestCase
         self::assertSame($expectedEvents, $events);
     }
 
-    public function testLastLoginListenerTaggedAsKernelEventListener(): void
+    public function testLastLoginListenerHasKernelTag(): void
     {
         $definition = $this->loadDefinition(LastLoginAtListener::class);
         $tags = $definition->getTag('kernel.event_listener');
@@ -68,6 +53,22 @@ final class ListenerTaggingTest extends TestCase
         self::assertCount(1, $tags);
         self::assertSame('Symfony\\Component\\Security\\Http\\Event\\LoginSuccessEvent', $tags[0]['event']);
         self::assertSame('onLoginSuccess', $tags[0]['method']);
+    }
+
+    /**
+     * @return Generator<array-key, array{class-string, list<string>}>
+     */
+    public static function provideListenerHasExpectedDoctrineTagsCases(): Generator
+    {
+        yield [TimestampableListener::class, ['prePersist', 'preUpdate']];
+        yield [BlameableListener::class, ['prePersist', 'preUpdate']];
+        yield [SluggableListener::class, ['prePersist', 'preUpdate']];
+        yield [SoftDeletableListener::class, ['onFlush']];
+        yield [RequestContextListener::class, ['prePersist']];
+        yield [RevisionListener::class, ['onFlush']];
+        yield [TreePathListener::class, ['prePersist', 'preUpdate', 'postPersist']];
+        yield [TagsNormalizationListener::class, ['prePersist', 'preUpdate']];
+        yield [AutoIdentifierListener::class, ['prePersist']];
     }
 
     private function loadDefinition(string $serviceId): Definition

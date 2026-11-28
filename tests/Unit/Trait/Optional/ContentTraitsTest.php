@@ -16,25 +16,10 @@ use Danilovl\EntityTraitsBundle\Trait\Optional\Content\{
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use InvalidArgumentException;
+use Generator;
 
 final class ContentTraitsTest extends TestCase
 {
-    /**
-     * @return iterable<array{string, string, string}>
-     */
-    public static function provideSetterReturnsSelfAndStoresCases(): iterable
-    {
-        yield [CodeTrait::class, 'setCode', 'getCode'];
-        yield [ContentTrait::class, 'setContent', 'getContent'];
-        yield [DescriptionTrait::class, 'setDescription', 'getDescription'];
-        yield [ExcerptTrait::class, 'setExcerpt', 'getExcerpt'];
-        yield [NameTrait::class, 'setName', 'getName'];
-        yield [NotesTrait::class, 'setNotes', 'getNotes'];
-        yield [ReferenceTrait::class, 'setReference', 'getReference'];
-        yield [SubtitleTrait::class, 'setSubtitle', 'getSubtitle'];
-        yield [TitleTrait::class, 'setTitle', 'getTitle'];
-    }
-
     #[DataProvider('provideSetterReturnsSelfAndStoresCases')]
     public function testSetterReturnsSelfAndStores(string $trait, string $setter, string $getter): void
     {
@@ -58,6 +43,22 @@ final class ContentTraitsTest extends TestCase
             use NameTrait;
         };
         self::assertNull($entity->getName());
+    }
+
+    /**
+     * @return Generator<array-key, array{string, string, string}>
+     */
+    public static function provideSetterReturnsSelfAndStoresCases(): Generator
+    {
+        yield [CodeTrait::class, 'setCode', 'getCode'];
+        yield [ContentTrait::class, 'setContent', 'getContent'];
+        yield [DescriptionTrait::class, 'setDescription', 'getDescription'];
+        yield [ExcerptTrait::class, 'setExcerpt', 'getExcerpt'];
+        yield [NameTrait::class, 'setName', 'getName'];
+        yield [NotesTrait::class, 'setNotes', 'getNotes'];
+        yield [ReferenceTrait::class, 'setReference', 'getReference'];
+        yield [SubtitleTrait::class, 'setSubtitle', 'getSubtitle'];
+        yield [TitleTrait::class, 'setTitle', 'getTitle'];
     }
 
     private function makeUsing(string $trait): object

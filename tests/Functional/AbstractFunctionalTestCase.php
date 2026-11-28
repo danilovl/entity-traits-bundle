@@ -9,6 +9,20 @@ use Throwable;
 
 abstract class AbstractFunctionalTestCase extends KernelTestCase
 {
+    public static function tearDownAfterClass(): void
+    {
+        self::resetKernelState();
+        parent::tearDownAfterClass();
+    }
+
+    protected function tearDown(): void
+    {
+        self::resetKernelState();
+        restore_exception_handler();
+
+        parent::tearDown();
+    }
+
     /**
      * @param array<string, mixed> $bundleConfig
      */
@@ -23,8 +37,9 @@ abstract class AbstractFunctionalTestCase extends KernelTestCase
         static::$booted = true;
 
         $container = $kernel->getContainer();
+        $hasTestServiceContainer = $container->has('test.service_container');
 
-        if ($container->has('test.service_container')) {
+        if ($hasTestServiceContainer) {
             $testContainer = $container->get('test.service_container');
             if ($testContainer instanceof ContainerInterface) {
                 return $testContainer;
@@ -32,20 +47,6 @@ abstract class AbstractFunctionalTestCase extends KernelTestCase
         }
 
         return $container;
-    }
-
-    protected function tearDown(): void
-    {
-        self::resetKernelState();
-        restore_exception_handler();
-
-        parent::tearDown();
-    }
-
-    public static function tearDownAfterClass(): void
-    {
-        self::resetKernelState();
-        parent::tearDownAfterClass();
     }
 
     protected static function getKernelClass(): string

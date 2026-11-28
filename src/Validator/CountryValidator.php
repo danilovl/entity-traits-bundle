@@ -27,8 +27,9 @@ final class CountryValidator extends ConstraintValidator
         if (!is_string($value)) {
             throw new UnexpectedValueException($value, 'string');
         }
+        $exists = Countries::exists(mb_strtoupper($value));
 
-        if (!Countries::exists(mb_strtoupper($value))) {
+        if (!$exists) {
             $this->context->buildViolation($constraint->message)
                 ->setParameter('{{ value }}', $value)
                 ->addViolation();

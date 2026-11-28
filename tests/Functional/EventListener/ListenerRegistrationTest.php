@@ -17,22 +17,10 @@ use Danilovl\EntityTraitsBundle\EventListener\{
 use Danilovl\EntityTraitsBundle\Tests\Functional\AbstractFunctionalTestCase;
 use PHPUnit\Framework\Attributes\{
     DataProvider};
+use Generator;
 
 final class ListenerRegistrationTest extends AbstractFunctionalTestCase
 {
-    /**
-     * @return iterable<array{class-string}>
-     */
-    public static function alwaysRegisteredListenersProvider(): iterable
-    {
-        yield [AutoIdentifierListener::class];
-        yield [LastLoginAtListener::class];
-        yield [RequestContextListener::class];
-        yield [RevisionListener::class];
-        yield [TagsNormalizationListener::class];
-        yield [TreePathListener::class];
-    }
-
     /**
      * @param class-string $serviceId
      */
@@ -45,14 +33,14 @@ final class ListenerRegistrationTest extends AbstractFunctionalTestCase
         self::assertInstanceOf($serviceId, $container->get($serviceId));
     }
 
-    public function testTimestampableListenerRegisteredByDefault(): void
+    public function testTimestampListenerRegistered(): void
     {
         $container = self::bootBundleKernel();
 
         self::assertTrue($container->has(TimestampableListener::class));
     }
 
-    public function testTimestampableListenerRemovedWhenDisabled(): void
+    public function testTimestampListenerRemovedIfOff(): void
     {
         $container = self::bootBundleKernel(['timestampable' => ['enabled' => false]]);
 
@@ -87,17 +75,30 @@ final class ListenerRegistrationTest extends AbstractFunctionalTestCase
         self::assertFalse($container->has(SluggableListener::class));
     }
 
-    public function testSoftDeletableListenerRegisteredByDefault(): void
+    public function testSoftDeleteListenerRegistered(): void
     {
         $container = self::bootBundleKernel();
 
         self::assertTrue($container->has(SoftDeletableListener::class));
     }
 
-    public function testSoftDeletableListenerRemovedWhenDisabled(): void
+    public function testSoftDeleteListenerRemovedIfOff(): void
     {
         $container = self::bootBundleKernel(['soft_delete' => ['enabled' => false]]);
 
         self::assertFalse($container->has(SoftDeletableListener::class));
+    }
+
+    /**
+     * @return Generator<array-key, array{class-string}>
+     */
+    public static function alwaysRegisteredListenersProvider(): Generator
+    {
+        yield [AutoIdentifierListener::class];
+        yield [LastLoginAtListener::class];
+        yield [RequestContextListener::class];
+        yield [RevisionListener::class];
+        yield [TagsNormalizationListener::class];
+        yield [TreePathListener::class];
     }
 }

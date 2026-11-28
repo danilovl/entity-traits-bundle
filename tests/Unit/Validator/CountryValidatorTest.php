@@ -11,30 +11,15 @@ use Symfony\Component\Validator\Exception\{
     UnexpectedValueException};
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
+use Generator;
 
 /** @extends ConstraintValidatorTestCase<CountryValidator> */
 final class CountryValidatorTest extends ConstraintValidatorTestCase
 {
-    protected function createValidator(): CountryValidator
-    {
-        return new CountryValidator;
-    }
-
     public function testNullPassesSilently(): void
     {
         $this->validator->validate(null, new Country);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{string}>
-     */
-    public static function provideValidCountryCases(): iterable
-    {
-        yield ['DE'];
-        yield ['US'];
-        yield ['GB'];
-        yield ['fr']; // case-insensitive
     }
 
     #[DataProvider('provideValidCountryCases')]
@@ -42,16 +27,6 @@ final class CountryValidatorTest extends ConstraintValidatorTestCase
     {
         $this->validator->validate($code, new Country);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{string}>
-     */
-    public static function provideInvalidCountryCases(): iterable
-    {
-        yield ['XX'];
-        yield ['Germany']; // long form
-        yield ['D']; // too short
     }
 
     #[DataProvider('provideInvalidCountryCases')]
@@ -73,5 +48,31 @@ final class CountryValidatorTest extends ConstraintValidatorTestCase
     {
         $this->expectException(UnexpectedTypeException::class);
         $this->validator->validate('DE', new NotBlank);
+    }
+
+    /**
+     * @return Generator<array-key, array{string}>
+     */
+    public static function provideValidCountryCases(): Generator
+    {
+        yield ['DE'];
+        yield ['US'];
+        yield ['GB'];
+        yield ['fr']; // case-insensitive
+    }
+
+    /**
+     * @return Generator<array-key, array{string}>
+     */
+    public static function provideInvalidCountryCases(): Generator
+    {
+        yield ['XX'];
+        yield ['Germany']; // long form
+        yield ['D']; // too short
+    }
+
+    protected function createValidator(): CountryValidator
+    {
+        return new CountryValidator;
     }
 }

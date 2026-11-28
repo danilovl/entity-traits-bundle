@@ -11,30 +11,15 @@ use Symfony\Component\Validator\Exception\{
     UnexpectedValueException};
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
+use Generator;
 
 /** @extends ConstraintValidatorTestCase<TimezoneValidator> */
 final class TimezoneValidatorTest extends ConstraintValidatorTestCase
 {
-    protected function createValidator(): TimezoneValidator
-    {
-        return new TimezoneValidator;
-    }
-
     public function testNullPassesSilently(): void
     {
         $this->validator->validate(null, new Timezone);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{string}>
-     */
-    public static function provideValidTimezoneCases(): iterable
-    {
-        yield ['UTC'];
-        yield ['Europe/Berlin'];
-        yield ['America/New_York'];
-        yield ['Asia/Tokyo'];
     }
 
     #[DataProvider('provideValidTimezoneCases')]
@@ -70,5 +55,21 @@ final class TimezoneValidatorTest extends ConstraintValidatorTestCase
     {
         $this->expectException(UnexpectedTypeException::class);
         $this->validator->validate('UTC', new NotBlank);
+    }
+
+    /**
+     * @return Generator<array-key, array{string}>
+     */
+    public static function provideValidTimezoneCases(): Generator
+    {
+        yield ['UTC'];
+        yield ['Europe/Berlin'];
+        yield ['America/New_York'];
+        yield ['Asia/Tokyo'];
+    }
+
+    protected function createValidator(): TimezoneValidator
+    {
+        return new TimezoneValidator;
     }
 }

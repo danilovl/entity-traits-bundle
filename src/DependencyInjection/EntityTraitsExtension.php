@@ -21,7 +21,8 @@ final class EntityTraitsExtension extends Extension implements PrependExtensionI
 
     public function prepend(ContainerBuilder $container): void
     {
-        if (!$container->hasExtension('doctrine')) {
+        $hasExtension = $container->hasExtension('doctrine');
+        if (!$hasExtension) {
             return;
         }
 

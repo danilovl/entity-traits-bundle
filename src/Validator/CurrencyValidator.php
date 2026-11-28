@@ -27,8 +27,9 @@ final class CurrencyValidator extends ConstraintValidator
         if (!is_string($value)) {
             throw new UnexpectedValueException($value, 'string');
         }
+        $exists = Currencies::exists(mb_strtoupper($value));
 
-        if (!Currencies::exists(mb_strtoupper($value))) {
+        if (!$exists) {
             $this->context->buildViolation($constraint->message)
                 ->setParameter('{{ value }}', $value)
                 ->addViolation();

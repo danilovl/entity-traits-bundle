@@ -56,13 +56,15 @@ final readonly class BlameableListener
             $identifier = $user->getUserIdentifier();
 
             if ($entity instanceof CreatedByStringAwareOptional || $entity instanceof CreatedByStringAwareRequired) {
-                if (!$this->hasCreatedByString($entity)) {
+                $hasCreatedByString = $this->hasCreatedByString($entity);
+                if (!$hasCreatedByString) {
                     $entity->setCreatedBy($identifier);
                 }
             }
 
             if ($entity instanceof UpdatedByStringAwareOptional || $entity instanceof UpdatedByStringAwareRequired) {
-                if (!$this->hasUpdatedByString($entity)) {
+                $hasUpdatedByString = $this->hasUpdatedByString($entity);
+                if (!$hasUpdatedByString) {
                     $entity->setUpdatedBy($identifier);
                 }
             }
@@ -71,13 +73,15 @@ final readonly class BlameableListener
         }
 
         if ($entity instanceof CreatedByAwareOptional || $entity instanceof CreatedByAwareRequired) {
-            if (!$this->hasCreatedBy($entity)) {
+            $hasCreatedBy = $this->hasCreatedBy($entity);
+            if (!$hasCreatedBy) {
                 $entity->setCreatedBy($user);
             }
         }
 
         if ($entity instanceof UpdatedByAwareOptional || $entity instanceof UpdatedByAwareRequired) {
-            if (!$this->hasUpdatedBy($entity)) {
+            $hasUpdatedBy = $this->hasUpdatedBy($entity);
+            if (!$hasUpdatedBy) {
                 $entity->setUpdatedBy($user);
             }
         }

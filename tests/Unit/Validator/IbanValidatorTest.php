@@ -11,15 +11,11 @@ use Symfony\Component\Validator\Exception\{
     UnexpectedValueException};
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
+use Generator;
 
 /** @extends ConstraintValidatorTestCase<IbanValidator> */
 final class IbanValidatorTest extends ConstraintValidatorTestCase
 {
-    protected function createValidator(): IbanValidator
-    {
-        return new IbanValidator;
-    }
-
     public function testNullPassesSilently(): void
     {
         $this->validator->validate(null, new Iban);
@@ -32,34 +28,11 @@ final class IbanValidatorTest extends ConstraintValidatorTestCase
         $this->assertNoViolation();
     }
 
-    /**
-     * @return iterable<array{string}>
-     */
-    public static function provideValidIbansCases(): iterable
-    {
-        yield ['DE89 3704 0044 0532 0130 00'];
-        yield ['GB82WEST12345698765432'];
-        yield ['FR1420041010050500013M02606'];
-        yield ['NL91ABNA0417164300'];
-        yield ['BE68539007547034'];
-    }
-
     #[DataProvider('provideValidIbansCases')]
     public function testValidIbans(string $iban): void
     {
         $this->validator->validate($iban, new Iban);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{string}>
-     */
-    public static function provideInvalidIbansCases(): iterable
-    {
-        yield ['DE00 0000 0000 0000 0000 00']; // wrong checksum
-        yield ['XX12345']; // too short
-        yield ['1234567890']; // no country prefix
-        yield ['DE89-3704-0044']; // bad format
     }
 
     #[DataProvider('provideInvalidIbansCases')]
@@ -81,5 +54,33 @@ final class IbanValidatorTest extends ConstraintValidatorTestCase
     {
         $this->expectException(UnexpectedTypeException::class);
         $this->validator->validate('DE89370400440532013000', new NotBlank);
+    }
+
+    /**
+     * @return Generator<array-key, array{string}>
+     */
+    public static function provideValidIbansCases(): Generator
+    {
+        yield ['DE89 3704 0044 0532 0130 00'];
+        yield ['GB82WEST12345698765432'];
+        yield ['FR1420041010050500013M02606'];
+        yield ['NL91ABNA0417164300'];
+        yield ['BE68539007547034'];
+    }
+
+    /**
+     * @return Generator<array-key, array{string}>
+     */
+    public static function provideInvalidIbansCases(): Generator
+    {
+        yield ['DE00 0000 0000 0000 0000 00']; // wrong checksum
+        yield ['XX12345']; // too short
+        yield ['1234567890']; // no country prefix
+        yield ['DE89-3704-0044']; // bad format
+    }
+
+    protected function createValidator(): IbanValidator
+    {
+        return new IbanValidator;
     }
 }

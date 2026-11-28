@@ -47,7 +47,8 @@ final class BarcodeValidator extends ConstraintValidator
             if (!isset(self::LENGTHS[$type])) {
                 continue;
             }
-            if (mb_strlen($clean) === self::LENGTHS[$type] && $this->hasValidChecksum($clean)) {
+            $isValid = mb_strlen($clean) === self::LENGTHS[$type] && $this->hasValidChecksum($clean);
+            if ($isValid) {
                 return;
             }
         }
@@ -64,8 +65,9 @@ final class BarcodeValidator extends ConstraintValidator
             $sum += ((int) $digits[$i]) * $weight;
         }
         $check = (10 - ($sum % 10)) % 10;
+        $index = $length - 1;
 
-        return $check === (int) $digits[$length - 1];
+        return $check === (int) $digits[$index];
     }
 
     private function fail(Barcode $constraint, string $value, string $type): void

@@ -57,7 +57,7 @@ final class AutoIdentifierListenerTest extends TestCase
         self::assertInstanceOf(Ulid::class, $entity->ulid);
     }
 
-    public function testDefaultStrategyUuidFlowsThroughConfig(): void
+    public function testUuidStrategyFromConfig(): void
     {
         $config = new EntityTraitsConfig('', 'name', 500, 0, true, false, 'uuid');
         $listener = new AutoIdentifierListener($config);
@@ -66,13 +66,13 @@ final class AutoIdentifierListenerTest extends TestCase
         self::assertInstanceOf(AutoIdentifierListener::class, $listener);
     }
 
-    public function testDefaultStrategyUlidFlowsThroughConfig(): void
+    public function testUlidStrategyFromConfig(): void
     {
         $config = new EntityTraitsConfig('', 'name', 500, 0, true, false, 'ulid');
         self::assertSame('ulid', $config->identityDefaultStrategy);
     }
 
-    public function testDefaultStrategyIntProducesNoGeneration(): void
+    public function testIntStrategyGeneratesNothing(): void
     {
         $config = new EntityTraitsConfig('', 'name', 500, 0, true, false, 'int');
         self::assertSame('int', $config->identityDefaultStrategy);

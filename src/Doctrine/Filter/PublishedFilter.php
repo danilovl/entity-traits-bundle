@@ -16,10 +16,12 @@ final class PublishedFilter extends SQLFilter
     public function addFilterConstraint(ClassMetadata $targetEntity, string $targetTableAlias): string
     {
         $reflection = $targetEntity->getReflectionClass();
+        $implementsInterface = $reflection->implementsInterface(PublishedAtAwareOptional::class);
+        $implementsRequiredInterface = $reflection->implementsInterface(PublishedAtAwareRequired::class);
 
         if (
-            !$reflection->implementsInterface(PublishedAtAwareOptional::class)
-            && !$reflection->implementsInterface(PublishedAtAwareRequired::class)
+            !$implementsInterface
+            && !$implementsRequiredInterface
         ) {
             return '';
         }

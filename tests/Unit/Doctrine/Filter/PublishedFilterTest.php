@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
 
 final class PublishedFilterTest extends TestCase
 {
-    public function testReturnsConstraintForPublishableEntity(): void
+    public function testConstraintForPublishableEntity(): void
     {
         $sql = $this->createFilter()->addFilterConstraint(
             $this->metadata(FixturePublishable::class),

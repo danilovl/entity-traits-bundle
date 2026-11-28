@@ -103,7 +103,7 @@ final class BlameableListenerTest extends TestCase
         $this->expectNotToPerformAssertions();
     }
 
-    public function testUseUsernameStringFillsIdentifierOnPersist(): void
+    public function testUsernameFilledOnPersist(): void
     {
         $user = new FixtureUser('alice');
         $config = new EntityTraitsConfig(
@@ -123,7 +123,7 @@ final class BlameableListenerTest extends TestCase
         self::assertSame('alice', $entity->getUpdatedBy());
     }
 
-    public function testUseUsernameStringFillsIdentifierOnUpdate(): void
+    public function testUsernameFilledOnUpdate(): void
     {
         $user = new FixtureUser('bob');
         $config = new EntityTraitsConfig(
@@ -145,7 +145,7 @@ final class BlameableListenerTest extends TestCase
         self::assertSame('bob', $entity->getUpdatedBy());
     }
 
-    public function testUseUsernameStringDoesNotOverrideExistingCreatedBy(): void
+    public function testUsernameKeepsExistingCreatedBy(): void
     {
         $user = new FixtureUser('alice');
         $config = new EntityTraitsConfig(

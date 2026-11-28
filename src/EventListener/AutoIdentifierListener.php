@@ -57,35 +57,43 @@ final class AutoIdentifierListener
     private function collectJobs(object $entity, ReflectionObject $reflection): array
     {
         $jobs = [];
+        $attributes = $reflection->getAttributes(AutoToken::class);
 
-        foreach ($reflection->getAttributes(AutoToken::class) as $attribute) {
+        foreach ($attributes as $attribute) {
             /** @var AutoToken $token */
             $token = $attribute->newInstance();
             $this->assertPropertyExists($entity, $token->property, AutoToken::class);
-            $jobs[$token->property] = $this->generateToken($token->length);
+            $jobProperty = $token->property;
+            $jobs[$jobProperty] = $this->generateToken($token->length);
         }
+        $attributes = $reflection->getAttributes(AutoUuid::class);
 
-        foreach ($reflection->getAttributes(AutoUuid::class) as $attribute) {
+        foreach ($attributes as $attribute) {
             /** @var AutoUuid $uuid */
             $uuid = $attribute->newInstance();
             $this->assertPropertyExists($entity, $uuid->property, AutoUuid::class);
-            $jobs[$uuid->property] = Uuid::v7();
+            $jobProperty = $uuid->property;
+            $jobs[$jobProperty] = Uuid::v7();
         }
+        $attributes = $reflection->getAttributes(AutoUlid::class);
 
-        foreach ($reflection->getAttributes(AutoUlid::class) as $attribute) {
+        foreach ($attributes as $attribute) {
             /** @var AutoUlid $ulid */
             $ulid = $attribute->newInstance();
             $this->assertPropertyExists($entity, $ulid->property, AutoUlid::class);
-            $jobs[$ulid->property] = new Ulid;
+            $jobProperty = $ulid->property;
+            $jobs[$jobProperty] = new Ulid;
         }
+        $attributes = $reflection->getAttributes(AutoIdentifier::class);
 
-        foreach ($reflection->getAttributes(AutoIdentifier::class) as $attribute) {
+        foreach ($attributes as $attribute) {
             /** @var AutoIdentifier $autoId */
             $autoId = $attribute->newInstance();
             $this->assertPropertyExists($entity, $autoId->property, AutoIdentifier::class);
             $value = $this->generateByDefaultStrategy();
             if ($value !== null) {
-                $jobs[$autoId->property] = $value;
+                $jobProperty = $autoId->property;
+                $jobs[$jobProperty] = $value;
             }
         }
 
@@ -169,12 +177,14 @@ final class AutoIdentifierListener
 
     private function fillIfEmpty(object $entity, ReflectionObject $reflection, string $property, mixed $value): void
     {
-        if (!$reflection->hasProperty($property)) {
+        $hasProperty = $reflection->hasProperty($property);
+        if (!$hasProperty) {
             return;
         }
 
         $reflectionProperty = $reflection->getProperty($property);
-        if (!$reflectionProperty->isInitialized($entity)) {
+        $isInitialized = $reflectionProperty->isInitialized($entity);
+        if (!$isInitialized) {
             $reflectionProperty->setValue($entity, $value);
 
             return;

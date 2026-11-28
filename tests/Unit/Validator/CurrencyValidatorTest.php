@@ -11,30 +11,15 @@ use Symfony\Component\Validator\Exception\{
     UnexpectedValueException};
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
+use Generator;
 
 /** @extends ConstraintValidatorTestCase<CurrencyValidator> */
 final class CurrencyValidatorTest extends ConstraintValidatorTestCase
 {
-    protected function createValidator(): CurrencyValidator
-    {
-        return new CurrencyValidator;
-    }
-
     public function testNullPassesSilently(): void
     {
         $this->validator->validate(null, new Currency);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{string}>
-     */
-    public static function provideValidCurrencyCases(): iterable
-    {
-        yield ['EUR'];
-        yield ['USD'];
-        yield ['JPY'];
-        yield ['gbp']; // case-insensitive
     }
 
     #[DataProvider('provideValidCurrencyCases')]
@@ -42,16 +27,6 @@ final class CurrencyValidatorTest extends ConstraintValidatorTestCase
     {
         $this->validator->validate($code, new Currency);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{string}>
-     */
-    public static function provideInvalidCurrencyCases(): iterable
-    {
-        yield ['XYZ'];
-        yield ['EU']; // too short
-        yield ['EUROS'];
     }
 
     #[DataProvider('provideInvalidCurrencyCases')]
@@ -73,5 +48,31 @@ final class CurrencyValidatorTest extends ConstraintValidatorTestCase
     {
         $this->expectException(UnexpectedTypeException::class);
         $this->validator->validate('EUR', new NotBlank);
+    }
+
+    /**
+     * @return Generator<array-key, array{string}>
+     */
+    public static function provideValidCurrencyCases(): Generator
+    {
+        yield ['EUR'];
+        yield ['USD'];
+        yield ['JPY'];
+        yield ['gbp']; // case-insensitive
+    }
+
+    /**
+     * @return Generator<array-key, array{string}>
+     */
+    public static function provideInvalidCurrencyCases(): Generator
+    {
+        yield ['XYZ'];
+        yield ['EU']; // too short
+        yield ['EUROS'];
+    }
+
+    protected function createValidator(): CurrencyValidator
+    {
+        return new CurrencyValidator;
     }
 }

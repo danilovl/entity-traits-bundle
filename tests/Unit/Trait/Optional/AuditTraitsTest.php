@@ -17,12 +17,14 @@ final class AuditTraitsTest extends TestCase
 {
     public function testCreatedByDefaultsToNull(): void
     {
-        self::assertNull((new FixtureBlameable)->getCreatedBy());
+        $createdBy = (new FixtureBlameable)->getCreatedBy();
+        self::assertNull($createdBy);
     }
 
     public function testUpdatedByDefaultsToNull(): void
     {
-        self::assertNull((new FixtureBlameable)->getUpdatedBy());
+        $updatedBy = (new FixtureBlameable)->getUpdatedBy();
+        self::assertNull($updatedBy);
     }
 
     public function testCreatedBySetter(): void

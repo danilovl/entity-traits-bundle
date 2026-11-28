@@ -12,10 +12,12 @@ final class SoftDeleteFilter extends SQLFilter
     public function addFilterConstraint(ClassMetadata $targetEntity, string $targetTableAlias): string
     {
         $reflection = $targetEntity->getReflectionClass();
+        $implementsInterface = $reflection->implementsInterface(SoftDeletableOptional::class);
+        $implementsRequiredInterface = $reflection->implementsInterface(SoftDeletableRequired::class);
 
         if (
-            !$reflection->implementsInterface(SoftDeletableOptional::class)
-            && !$reflection->implementsInterface(SoftDeletableRequired::class)
+            !$implementsInterface
+            && !$implementsRequiredInterface
         ) {
             return '';
         }

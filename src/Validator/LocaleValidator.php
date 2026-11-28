@@ -29,8 +29,9 @@ final class LocaleValidator extends ConstraintValidator
         }
 
         $candidate = str_replace('-', '_', $value);
+        $exists = Locales::exists($candidate);
 
-        if (!Locales::exists($candidate)) {
+        if (!$exists) {
             $this->context->buildViolation($constraint->message)
                 ->setParameter('{{ value }}', $value)
                 ->addViolation();

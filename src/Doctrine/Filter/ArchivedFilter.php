@@ -15,10 +15,12 @@ final class ArchivedFilter extends SQLFilter
     public function addFilterConstraint(ClassMetadata $targetEntity, string $targetTableAlias): string
     {
         $reflection = $targetEntity->getReflectionClass();
+        $implementsInterface = $reflection->implementsInterface(ArchivedAtAwareOptional::class);
+        $implementsRequiredInterface = $reflection->implementsInterface(ArchivedAtAwareRequired::class);
 
         if (
-            !$reflection->implementsInterface(ArchivedAtAwareOptional::class)
-            && !$reflection->implementsInterface(ArchivedAtAwareRequired::class)
+            !$implementsInterface
+            && !$implementsRequiredInterface
         ) {
             return '';
         }

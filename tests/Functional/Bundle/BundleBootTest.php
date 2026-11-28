@@ -26,7 +26,7 @@ final class BundleBootTest extends AbstractFunctionalTestCase
         self::assertSame('name', $config->sluggableFallbackField);
     }
 
-    public function testEntityTraitsConfigCarriesCustomValues(): void
+    public function testConfigCarriesCustomValues(): void
     {
         $container = self::bootBundleKernel([
             'blameable' => [

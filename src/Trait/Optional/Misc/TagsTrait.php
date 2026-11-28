@@ -26,7 +26,12 @@ trait TagsTrait
      */
     public function setTags(?array $tags): static
     {
-        $this->tags = $tags !== null ? array_values(array_unique($tags)) : null;
+        if ($tags !== null) {
+            $uniqueTags = array_unique($tags);
+            $tags = array_values($uniqueTags);
+        }
+
+        $this->tags = $tags;
 
         return $this;
     }
@@ -44,10 +49,11 @@ trait TagsTrait
 
     public function removeTag(string $tag): static
     {
-        $this->tags = array_values(array_filter(
+        $filtered = array_filter(
             $this->tags ?? [],
             static fn (string $existing): bool => $existing !== $tag,
-        ));
+        );
+        $this->tags = array_values($filtered);
 
         return $this;
     }

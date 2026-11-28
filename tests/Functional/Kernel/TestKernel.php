@@ -59,7 +59,8 @@ final class TestKernel extends Kernel
                 // of resolved runtime values, causing boot() to throw
                 // InvalidArgumentException. Tests need no trusted-proxy support.
                 foreach (['kernel.trusted_proxies', 'kernel.trusted_headers'] as $param) {
-                    if ($container->hasParameter($param)) {
+                    $hasParameter = $container->hasParameter($param);
+                    if ($hasParameter) {
                         $container->setParameter($param, null);
                     }
                 }

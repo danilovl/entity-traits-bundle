@@ -11,7 +11,5 @@ use Attribute;
 #[Attribute(Attribute::TARGET_CLASS | Attribute::TARGET_PROPERTY)]
 final class AutoUlid
 {
-    public function __construct(
-        public string $property = 'ulid',
-    ) {}
+    public function __construct(public string $property = 'ulid') {}
 }

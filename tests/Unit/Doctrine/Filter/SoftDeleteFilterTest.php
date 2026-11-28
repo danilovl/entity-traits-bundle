@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
 
 final class SoftDeleteFilterTest extends TestCase
 {
-    public function testReturnsConstraintForSoftDeletableEntity(): void
+    public function testConstraintForSoftDeletableEntity(): void
     {
         $sql = $this->createFilter()->addFilterConstraint(
             $this->metadata(FixtureSoftDeletable::class),

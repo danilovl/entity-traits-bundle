@@ -11,30 +11,15 @@ use Symfony\Component\Validator\Exception\{
     UnexpectedValueException};
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
+use Generator;
 
 /** @extends ConstraintValidatorTestCase<BarcodeValidator> */
 final class BarcodeValidatorTest extends ConstraintValidatorTestCase
 {
-    protected function createValidator(): BarcodeValidator
-    {
-        return new BarcodeValidator;
-    }
-
     public function testNullPassesSilently(): void
     {
         $this->validator->validate(null, new Barcode);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{string}>
-     */
-    public static function provideValidBarcodesCases(): iterable
-    {
-        yield 'EAN-8' => ['96385074'];
-        yield 'EAN-13' => ['4006381333931'];
-        yield 'UPC-A' => ['036000291452'];
-        yield 'GTIN-14' => ['10614141000415'];
     }
 
     #[DataProvider('provideValidBarcodesCases')]
@@ -82,5 +67,21 @@ final class BarcodeValidatorTest extends ConstraintValidatorTestCase
     {
         $this->expectException(UnexpectedTypeException::class);
         $this->validator->validate('4006381333931', new NotBlank);
+    }
+
+    /**
+     * @return Generator<array-key, array{string}>
+     */
+    public static function provideValidBarcodesCases(): Generator
+    {
+        yield 'EAN-8' => ['96385074'];
+        yield 'EAN-13' => ['4006381333931'];
+        yield 'UPC-A' => ['036000291452'];
+        yield 'GTIN-14' => ['10614141000415'];
+    }
+
+    protected function createValidator(): BarcodeValidator
+    {
+        return new BarcodeValidator;
     }
 }

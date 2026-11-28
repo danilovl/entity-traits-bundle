@@ -23,7 +23,7 @@ final class FilterRegistrationTest extends AbstractFunctionalTestCase
         self::assertTrue($container->has(ArchivedFilter::class));
     }
 
-    public function testFiltersInstantiateGivenAnEntityManager(): void
+    public function testFiltersInstantiateWithManager(): void
     {
         $container = self::bootBundleKernel();
 

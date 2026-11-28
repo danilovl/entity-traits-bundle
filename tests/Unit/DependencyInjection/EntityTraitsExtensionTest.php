@@ -34,7 +34,7 @@ final class EntityTraitsExtensionTest extends TestCase
         self::assertSame('UTC', $arguments[7]);
     }
 
-    public function testEntityTraitsConfigReceivesCustomValues(): void
+    public function testConfigReceivesCustomValues(): void
     {
         $container = $this->load([
             'blameable' => [
@@ -63,7 +63,7 @@ final class EntityTraitsExtensionTest extends TestCase
         self::assertFalse($args[4]);
     }
 
-    public function testTimestampableListenerRemovedWhenDisabled(): void
+    public function testTimestampListenerRemovedIfOff(): void
     {
         $container = $this->load(['timestampable' => ['enabled' => false]]);
 
@@ -84,7 +84,7 @@ final class EntityTraitsExtensionTest extends TestCase
         self::assertFalse($container->hasDefinition(SluggableListener::class));
     }
 
-    public function testSoftDeletableListenerRemovedWhenDisabled(): void
+    public function testSoftDeleteListenerRemovedIfOff(): void
     {
         $container = $this->load(['soft_delete' => ['enabled' => false]]);
 
@@ -113,7 +113,8 @@ final class EntityTraitsExtensionTest extends TestCase
     public function testAliasMatchesConstant(): void
     {
         self::assertSame('danilovl_entity_traits', EntityTraitsExtension::ALIAS);
-        self::assertSame('danilovl_entity_traits', (new EntityTraitsExtension)->getAlias());
+        $alias = (new EntityTraitsExtension)->getAlias();
+        self::assertSame('danilovl_entity_traits', $alias);
     }
 
     /**

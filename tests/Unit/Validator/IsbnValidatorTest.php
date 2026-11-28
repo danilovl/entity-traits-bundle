@@ -11,30 +11,15 @@ use Symfony\Component\Validator\Exception\{
     UnexpectedValueException};
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
+use Generator;
 
 /** @extends ConstraintValidatorTestCase<IsbnValidator> */
 final class IsbnValidatorTest extends ConstraintValidatorTestCase
 {
-    protected function createValidator(): IsbnValidator
-    {
-        return new IsbnValidator;
-    }
-
     public function testNullPassesSilently(): void
     {
         $this->validator->validate(null, new Isbn);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{string}>
-     */
-    public static function provideValidIsbn10Cases(): iterable
-    {
-        yield ['0-306-40615-2'];
-        yield ['0306406152'];
-        yield ['0-19-852663-6'];
-        yield ['043942089X']; // checksum X
     }
 
     #[DataProvider('provideValidIsbn10Cases')]
@@ -42,16 +27,6 @@ final class IsbnValidatorTest extends ConstraintValidatorTestCase
     {
         $this->validator->validate($isbn, new Isbn);
         $this->assertNoViolation();
-    }
-
-    /**
-     * @return iterable<array{string}>
-     */
-    public static function provideValidIsbn13Cases(): iterable
-    {
-        yield ['978-3-16-148410-0'];
-        yield ['9783161484100'];
-        yield ['978-0-306-40615-7'];
     }
 
     #[DataProvider('provideValidIsbn13Cases')]
@@ -103,5 +78,31 @@ final class IsbnValidatorTest extends ConstraintValidatorTestCase
     {
         $this->expectException(UnexpectedTypeException::class);
         $this->validator->validate('9783161484100', new NotBlank);
+    }
+
+    /**
+     * @return Generator<array-key, array{string}>
+     */
+    public static function provideValidIsbn10Cases(): Generator
+    {
+        yield ['0-306-40615-2'];
+        yield ['0306406152'];
+        yield ['0-19-852663-6'];
+        yield ['043942089X']; // checksum X
+    }
+
+    /**
+     * @return Generator<array-key, array{string}>
+     */
+    public static function provideValidIsbn13Cases(): Generator
+    {
+        yield ['978-3-16-148410-0'];
+        yield ['9783161484100'];
+        yield ['978-0-306-40615-7'];
+    }
+
+    protected function createValidator(): IsbnValidator
+    {
+        return new IsbnValidator;
     }
 }

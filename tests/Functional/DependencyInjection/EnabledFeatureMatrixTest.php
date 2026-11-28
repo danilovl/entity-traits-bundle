@@ -13,6 +13,7 @@ use Danilovl\EntityTraitsBundle\EventListener\{
 use Danilovl\EntityTraitsBundle\Tests\Functional\AbstractFunctionalTestCase;
 use PHPUnit\Framework\Attributes\{
     DataProvider};
+use Generator;
 
 /**
  * Cross-checks every combination of enable flags. Each flag must independently
@@ -20,17 +21,6 @@ use PHPUnit\Framework\Attributes\{
  */
 final class EnabledFeatureMatrixTest extends AbstractFunctionalTestCase
 {
-    /**
-     * @return iterable<array{string, class-string}>
-     */
-    public static function featureListenerProvider(): iterable
-    {
-        yield ['timestampable', TimestampableListener::class];
-        yield ['blameable', BlameableListener::class];
-        yield ['sluggable', SluggableListener::class];
-        yield ['soft_delete', SoftDeletableListener::class];
-    }
-
     #[DataProvider('featureListenerProvider')]
     public function testListenerPresentWhenEnabled(string $feature, string $listenerClass): void
     {
@@ -47,7 +37,7 @@ final class EnabledFeatureMatrixTest extends AbstractFunctionalTestCase
         self::assertFalse($container->has($listenerClass));
     }
 
-    public function testDisablingOneFeatureDoesNotAffectOthers(): void
+    public function testOneDisabledKeepsOthers(): void
     {
         $container = self::bootBundleKernel(['blameable' => ['enabled' => false]]);
 
@@ -57,7 +47,7 @@ final class EnabledFeatureMatrixTest extends AbstractFunctionalTestCase
         self::assertTrue($container->has(SoftDeletableListener::class));
     }
 
-    public function testDisablingAllFeaturesKeepsAuxiliaryListenersAlive(): void
+    public function testAllDisabledKeepsAuxiliaryListeners(): void
     {
         $container = self::bootBundleKernel([
             'timestampable' => ['enabled' => false],
@@ -75,5 +65,16 @@ final class EnabledFeatureMatrixTest extends AbstractFunctionalTestCase
         self::assertTrue($container->has(AutoIdentifierListener::class));
         self::assertTrue($container->has(TreePathListener::class));
         self::assertTrue($container->has(RevisionListener::class));
+    }
+
+    /**
+     * @return Generator<array-key, array{string, class-string}>
+     */
+    public static function featureListenerProvider(): Generator
+    {
+        yield ['timestampable', TimestampableListener::class];
+        yield ['blameable', BlameableListener::class];
+        yield ['sluggable', SluggableListener::class];
+        yield ['soft_delete', SoftDeletableListener::class];
     }
 }
