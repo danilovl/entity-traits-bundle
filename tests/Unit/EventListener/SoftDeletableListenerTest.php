@@ -9,7 +9,8 @@ use DateTimeImmutable;
 use Doctrine\ORM\Event\OnFlushEventArgs;
 use Doctrine\ORM\{
     EntityManagerInterface,
-    UnitOfWork};
+    UnitOfWork
+};
 use Doctrine\ORM\Mapping\ClassMetadata;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;

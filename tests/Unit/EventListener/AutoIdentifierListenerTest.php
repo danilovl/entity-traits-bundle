@@ -7,14 +7,16 @@ use Danilovl\EntityTraitsBundle\EventListener\AutoIdentifierListener;
 use Danilovl\EntityTraitsBundle\Tests\Fixtures\Attribute\{
     FixtureAutoToken,
     FixtureAutoUlid,
-    FixtureAutoUuid};
+    FixtureAutoUuid
+};
 use Danilovl\EntityTraitsBundle\Tests\Fixtures\FixturePlain;
 use Doctrine\Persistence\Event\LifecycleEventArgs;
 use Doctrine\Persistence\ObjectManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\{
     Ulid,
-    Uuid};
+    Uuid
+};
 
 final class AutoIdentifierListenerTest extends TestCase
 {

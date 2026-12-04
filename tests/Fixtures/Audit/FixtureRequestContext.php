@@ -4,10 +4,12 @@ namespace Danilovl\EntityTraitsBundle\Tests\Fixtures\Audit;
 
 use Danilovl\EntityTraitsBundle\Contract\Optional\Audit\{
     IpAddressAwareInterface,
-    UserAgentAwareInterface};
+    UserAgentAwareInterface
+};
 use Danilovl\EntityTraitsBundle\Trait\Optional\Audit\{
     IpAddressTrait,
-    UserAgentTrait};
+    UserAgentTrait
+};
 
 final class FixtureRequestContext implements IpAddressAwareInterface, UserAgentAwareInterface
 {

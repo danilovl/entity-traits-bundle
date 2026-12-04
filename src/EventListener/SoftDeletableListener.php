@@ -48,6 +48,7 @@ final readonly class SoftDeletableListener
                 continue;
             }
 
+            $em->persist($entity);
             $entity->setDeletedAt($now);
 
             $classMetadata = $em->getClassMetadata($entity::class);

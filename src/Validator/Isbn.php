@@ -26,6 +26,7 @@ final class Isbn extends Constraint
         if ($allowIsbn10 !== null) {
             $this->allowIsbn10 = $allowIsbn10;
         }
+
         if ($allowIsbn13 !== null) {
             $this->allowIsbn13 = $allowIsbn13;
         }

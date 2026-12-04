@@ -5,10 +5,12 @@ namespace Danilovl\EntityTraitsBundle\Tests\Unit\Validator;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Danilovl\EntityTraitsBundle\Validator\{
     Timezone,
-    TimezoneValidator};
+    TimezoneValidator
+};
 use Symfony\Component\Validator\Exception\{
     UnexpectedTypeException,
-    UnexpectedValueException};
+    UnexpectedValueException
+};
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
 use Generator;

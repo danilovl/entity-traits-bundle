@@ -4,7 +4,8 @@ namespace Danilovl\EntityTraitsBundle\Tests\Unit\Trait\Required;
 
 use Danilovl\EntityTraitsBundle\Trait\Required\Content\{
     NameTrait,
-    TitleTrait};
+    TitleTrait
+};
 use Danilovl\EntityTraitsBundle\Trait\Required\Counter\ViewsCountTrait;
 use Danilovl\EntityTraitsBundle\Trait\Required\Status\ActiveTrait;
 use PHPUnit\Framework\TestCase;

@@ -10,7 +10,8 @@ use Doctrine\Persistence\ObjectManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\{
     Request,
-    RequestStack};
+    RequestStack
+};
 
 final class RequestContextListenerTest extends TestCase
 {

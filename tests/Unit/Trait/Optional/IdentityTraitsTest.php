@@ -5,11 +5,13 @@ namespace Danilovl\EntityTraitsBundle\Tests\Unit\Trait\Optional;
 use Danilovl\EntityTraitsBundle\Trait\Optional\Identity\{
     IdTrait,
     UlidTrait,
-    UuidTrait};
+    UuidTrait
+};
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\{
     Ulid,
-    Uuid};
+    Uuid
+};
 
 final class IdentityTraitsTest extends TestCase
 {

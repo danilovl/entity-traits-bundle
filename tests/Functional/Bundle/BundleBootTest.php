@@ -28,7 +28,7 @@ final class BundleBootTest extends AbstractFunctionalTestCase
 
     public function testConfigCarriesCustomValues(): void
     {
-        $container = self::bootBundleKernel([
+        $bundleConfig = [
             'blameable' => [
                 'enabled' => true,
                 'user_class' => 'App\\Entity\\User',
@@ -37,7 +37,8 @@ final class BundleBootTest extends AbstractFunctionalTestCase
             'sluggable' => [
                 'fallback_field' => 'title',
             ],
-        ]);
+        ];
+        $container = self::bootBundleKernel($bundleConfig);
 
         /** @var EntityTraitsConfig $config */
         $config = $container->get(EntityTraitsConfig::class);

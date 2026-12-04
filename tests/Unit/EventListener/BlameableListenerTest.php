@@ -4,7 +4,10 @@ namespace Danilovl\EntityTraitsBundle\Tests\Unit\EventListener;
 
 use Danilovl\EntityTraitsBundle\DependencyInjection\Config\EntityTraitsConfig;
 use Danilovl\EntityTraitsBundle\EventListener\BlameableListener;
-use Danilovl\EntityTraitsBundle\Tests\Fixtures\Audit\{FixtureBlameable, FixtureBlameableString};
+use Danilovl\EntityTraitsBundle\Tests\Fixtures\Audit\{
+    FixtureBlameable,
+    FixtureBlameableString
+};
 use Danilovl\EntityTraitsBundle\Tests\Fixtures\FixturePlain;
 use Danilovl\EntityTraitsBundle\Tests\Fixtures\Security\FixtureUser;
 use Doctrine\Persistence\Event\LifecycleEventArgs;

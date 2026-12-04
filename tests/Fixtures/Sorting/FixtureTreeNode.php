@@ -5,7 +5,8 @@ namespace Danilovl\EntityTraitsBundle\Tests\Fixtures\Sorting;
 use Danilovl\EntityTraitsBundle\Attribute\Tree;
 use Danilovl\EntityTraitsBundle\Trait\Optional\Sorting\{
     ParentTrait,
-    TreePathTrait};
+    TreePathTrait
+};
 
 #[Tree]
 final class FixtureTreeNode

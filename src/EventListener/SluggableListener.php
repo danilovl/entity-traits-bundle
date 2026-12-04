@@ -8,7 +8,10 @@ use Danilovl\EntityTraitsBundle\Contract\Required\Seo\SlugAwareInterface as Slug
 use Danilovl\EntityTraitsBundle\DependencyInjection\Config\EntityTraitsConfig;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\Event\LifecycleEventArgs;
-use Doctrine\Persistence\{ManagerRegistry, ObjectManager};
+use Doctrine\Persistence\{
+    ManagerRegistry,
+    ObjectManager
+};
 use Error;
 use ReflectionObject;
 use ReflectionProperty;

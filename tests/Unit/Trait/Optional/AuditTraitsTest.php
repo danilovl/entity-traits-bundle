@@ -4,7 +4,8 @@ namespace Danilovl\EntityTraitsBundle\Tests\Unit\Trait\Optional;
 
 use Danilovl\EntityTraitsBundle\Tests\Fixtures\Audit\{
     FixtureBlameable,
-    FixtureRequestContext};
+    FixtureRequestContext
+};
 use Danilovl\EntityTraitsBundle\Tests\Fixtures\Security\FixtureUser;
 use Danilovl\EntityTraitsBundle\Trait\Optional\Audit\{
     AuthorTrait,

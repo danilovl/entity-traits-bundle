@@ -21,13 +21,14 @@ final class ListenerWiringTest extends AbstractFunctionalTestCase
 {
     public function testBlameableListenerReceivesConfig(): void
     {
-        $container = self::bootBundleKernel([
+        $bundleConfig = [
             'blameable' => [
                 'enabled' => true,
                 'user_class' => 'App\\Entity\\Custom',
                 'use_username_string' => true,
             ],
-        ]);
+        ];
+        $container = self::bootBundleKernel($bundleConfig);
 
         /** @var BlameableListener $listener */
         $listener = $container->get(BlameableListener::class);
@@ -37,9 +38,10 @@ final class ListenerWiringTest extends AbstractFunctionalTestCase
 
     public function testSluggableListenerReceivesConfig(): void
     {
-        $container = self::bootBundleKernel([
+        $bundleConfig = [
             'sluggable' => ['fallback_field' => 'title'],
-        ]);
+        ];
+        $container = self::bootBundleKernel($bundleConfig);
 
         /** @var SluggableListener $listener */
         $listener = $container->get(SluggableListener::class);

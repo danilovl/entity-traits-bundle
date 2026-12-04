@@ -7,16 +7,22 @@ use Danilovl\EntityTraitsBundle\EventListener\LastLoginAtListener;
 use DateTimeImmutable;
 use Doctrine\Persistence\{
     ManagerRegistry,
-    ObjectManager};
+    ObjectManager
+};
 use Danilovl\EntityTraitsBundle\Tests\Fixtures\Security\{
     FixtureLastLogin,
-    FixtureUser};
+    FixtureUser
+};
 use Symfony\Component\Security\Http\Authenticator\Passport\{
     Passport,
-    SelfValidatingPassport};
+    SelfValidatingPassport
+};
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
-use Symfony\Component\HttpFoundation\{Request, Response};
+use Symfony\Component\HttpFoundation\{
+    Request,
+    Response
+};
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -82,8 +88,11 @@ final class LastLoginAtListenerTest extends TestCase
                 throw new LogicException;
             }
 
-            public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
-            {
+            public function onAuthenticationSuccess(
+                Request $request,
+                TokenInterface $token,
+                string $firewallName
+            ): ?Response {
                 return null;
             }
 

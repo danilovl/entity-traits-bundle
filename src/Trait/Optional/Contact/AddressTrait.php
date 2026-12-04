@@ -68,13 +68,14 @@ trait AddressTrait
 
     public function getFormattedAddress(): string
     {
-        $parts = array_filter([
+        $candidates = [
             $this->street,
             $this->postalCode !== null && $this->city !== null
                 ? sprintf('%s %s', $this->postalCode, $this->city)
                 : ($this->postalCode ?? $this->city),
             $this->country,
-        ], static fn (?string $v): bool => $v !== null && $v !== '');
+        ];
+        $parts = array_filter($candidates, static fn (?string $v): bool => $v !== null && $v !== '');
 
         return implode(', ', $parts);
     }

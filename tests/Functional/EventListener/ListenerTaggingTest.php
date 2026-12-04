@@ -19,7 +19,8 @@ use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\DependencyInjection\{
     ContainerBuilder,
-    Definition};
+    Definition
+};
 use Generator;
 
 /**
@@ -39,7 +40,8 @@ final class ListenerTaggingTest extends TestCase
         $definition = $this->loadDefinition($serviceId);
         $tags = $definition->getTag('doctrine.event_listener');
 
-        self::assertCount(count($expectedEvents), $tags, $serviceId . ' tag count mismatch');
+        $message = $serviceId . ' tag count mismatch';
+        self::assertCount(count($expectedEvents), $tags, $message);
 
         $events = array_map(static fn (array $tag) => $tag['event'], $tags);
         self::assertSame($expectedEvents, $events);
@@ -77,11 +79,13 @@ final class ListenerTaggingTest extends TestCase
         $extension = new EntityTraitsExtension;
         // Pass a config that explicitly enables every gated listener so we can
         // inspect their tags. (Default config disables blameable.)
-        $extension->load([
+        $configs = [
             ['blameable' => ['enabled' => true]],
-        ], $container);
+        ];
+        $extension->load($configs, $container);
 
-        self::assertTrue($container->hasDefinition($serviceId), $serviceId . ' missing from container');
+        $message = $serviceId . ' missing from container';
+        self::assertTrue($container->hasDefinition($serviceId), $message);
 
         return $container->getDefinition($serviceId);
     }

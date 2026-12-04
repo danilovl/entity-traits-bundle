@@ -4,7 +4,8 @@ namespace Danilovl\EntityTraitsBundle\Tests\Unit\Trait\Optional;
 
 use Danilovl\EntityTraitsBundle\Trait\Optional\Versioning\{
     RevisionTrait,
-    VersionTrait};
+    VersionTrait
+};
 use PHPUnit\Framework\TestCase;
 
 final class VersioningTraitsTest extends TestCase

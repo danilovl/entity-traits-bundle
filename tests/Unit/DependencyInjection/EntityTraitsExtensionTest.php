@@ -36,7 +36,7 @@ final class EntityTraitsExtensionTest extends TestCase
 
     public function testConfigReceivesCustomValues(): void
     {
-        $container = $this->load([
+        $config = [
             'blameable' => [
                 'user_class' => 'App\\Entity\\User',
             ],
@@ -52,7 +52,8 @@ final class EntityTraitsExtensionTest extends TestCase
             'tags' => [
                 'lowercase' => false,
             ],
-        ]);
+        ];
+        $container = $this->load($config);
 
         $args = $container->getDefinition(EntityTraitsConfig::class)->getArguments();
 

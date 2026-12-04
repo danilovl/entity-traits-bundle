@@ -9,10 +9,12 @@ use Danilovl\EntityTraitsBundle\EventListener\{
     SluggableListener,
     SoftDeletableListener,
     TimestampableListener,
-    TreePathListener};
+    TreePathListener
+};
 use Danilovl\EntityTraitsBundle\Tests\Functional\AbstractFunctionalTestCase;
 use PHPUnit\Framework\Attributes\{
-    DataProvider};
+    DataProvider
+};
 use Generator;
 
 /**
@@ -49,12 +51,13 @@ final class EnabledFeatureMatrixTest extends AbstractFunctionalTestCase
 
     public function testAllDisabledKeepsAuxiliaryListeners(): void
     {
-        $container = self::bootBundleKernel([
+        $bundleConfig = [
             'timestampable' => ['enabled' => false],
             'blameable' => ['enabled' => false],
             'sluggable' => ['enabled' => false],
             'soft_delete' => ['enabled' => false],
-        ]);
+        ];
+        $container = self::bootBundleKernel($bundleConfig);
 
         self::assertFalse($container->has(TimestampableListener::class));
         self::assertFalse($container->has(BlameableListener::class));

@@ -47,12 +47,13 @@ final class ConfigurationTest extends TestCase
 
     public function testCustomBlameableConfig(): void
     {
-        $processed = $this->process([[
+        $configs = [[
             'blameable' => [
                 'enabled' => true,
                 'user_class' => 'App\\Entity\\User',
             ],
-        ]]);
+        ]];
+        $processed = $this->process($configs);
 
         self::assertTrue($processed['blameable']['enabled']);
         self::assertSame('App\\Entity\\User', $processed['blameable']['user_class']);

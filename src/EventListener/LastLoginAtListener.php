@@ -54,8 +54,10 @@ final readonly class LastLoginAtListener
         $manager?->flush();
     }
 
-    private function isWithinThrottle(LastLoginAtAwareOptional|LastLoginAtAwareRequired $user, DateTimeImmutable $now): bool
-    {
+    private function isWithinThrottle(
+        LastLoginAtAwareOptional|LastLoginAtAwareRequired $user,
+        DateTimeImmutable $now
+    ): bool {
         try {
             $previous = $user->getLastLoginAt();
         } catch (Error) {

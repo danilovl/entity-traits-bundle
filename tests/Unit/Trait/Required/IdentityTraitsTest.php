@@ -5,12 +5,14 @@ namespace Danilovl\EntityTraitsBundle\Tests\Unit\Trait\Required;
 use Danilovl\EntityTraitsBundle\Trait\Required\Identity\{
     IdTrait,
     UlidTrait,
-    UuidTrait};
+    UuidTrait
+};
 use Error;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\{
     Ulid,
-    Uuid};
+    Uuid
+};
 
 final class IdentityTraitsTest extends TestCase
 {
@@ -31,7 +33,8 @@ final class IdentityTraitsTest extends TestCase
 
         $this->expectException(Error::class);
         $id = $entity->getId();
-        self::fail('Expected Error not thrown, got: ' . $id);
+        $message = 'Expected Error not thrown, got: ' . $id;
+        self::fail($message);
     }
 
     public function testUlidTraitConstructorAssigns(): void

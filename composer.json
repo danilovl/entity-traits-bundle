@@ -47,7 +47,7 @@
         "symfony/validator": "^8.0"
     },
     "require-dev": {
-        "danilovl/phpstan-rules": "^0.0.3",
+        "danilovl/phpstan-rules": "^0.0.5",
         "doctrine/orm": "^3.0.0",
         "doctrine/persistence": "^4.0.0",
         "friendsofphp/php-cs-fixer": "^3.92.5",

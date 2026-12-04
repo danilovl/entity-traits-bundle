@@ -2,7 +2,10 @@
 
 namespace Danilovl\EntityTraitsBundle\Contract\Optional\Identity;
 
-use Symfony\Component\Uid\{Ulid, Uuid};
+use Symfony\Component\Uid\{
+    Ulid,
+    Uuid
+};
 
 interface IdAwareInterface
 {

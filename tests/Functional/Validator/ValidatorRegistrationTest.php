@@ -4,7 +4,8 @@ namespace Danilovl\EntityTraitsBundle\Tests\Functional\Validator;
 
 use Danilovl\EntityTraitsBundle\Tests\Functional\AbstractFunctionalTestCase;
 use PHPUnit\Framework\Attributes\{
-    DataProvider};
+    DataProvider
+};
 use Danilovl\EntityTraitsBundle\Validator\{
     Barcode,
     BarcodeValidator,
@@ -47,7 +48,8 @@ final class ValidatorRegistrationTest extends AbstractFunctionalTestCase
     {
         $container = self::bootBundleKernel();
 
-        self::assertTrue($container->has($serviceId), $serviceId . ' is missing');
+        $message = $serviceId . ' is missing';
+        self::assertTrue($container->has($serviceId), $message);
         self::assertInstanceOf($serviceId, $container->get($serviceId));
     }
 

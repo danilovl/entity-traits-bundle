@@ -16,7 +16,8 @@ use Danilovl\EntityTraitsBundle\EventListener\{
 };
 use Danilovl\EntityTraitsBundle\Tests\Functional\AbstractFunctionalTestCase;
 use PHPUnit\Framework\Attributes\{
-    DataProvider};
+    DataProvider
+};
 use Generator;
 
 final class ListenerRegistrationTest extends AbstractFunctionalTestCase
@@ -29,7 +30,8 @@ final class ListenerRegistrationTest extends AbstractFunctionalTestCase
     {
         $container = self::bootBundleKernel();
 
-        self::assertTrue($container->has($serviceId), $serviceId . ' should be registered');
+        $message = $serviceId . ' should be registered';
+        self::assertTrue($container->has($serviceId), $message);
         self::assertInstanceOf($serviceId, $container->get($serviceId));
     }
 

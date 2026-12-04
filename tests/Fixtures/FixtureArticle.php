@@ -13,7 +13,8 @@ use Danilovl\EntityTraitsBundle\Trait\Optional\Misc\TagsTrait;
 use Danilovl\EntityTraitsBundle\Trait\Optional\Seo\SlugTrait;
 use Danilovl\EntityTraitsBundle\Trait\Optional\Status\{
     ActiveTrait,
-    FeaturedTrait};
+    FeaturedTrait
+};
 use Danilovl\EntityTraitsBundle\Trait\Optional\Timestampable\{
     PublishedAtTrait,
     SoftDeletableTrait,

@@ -12,7 +12,10 @@ use Danilovl\EntityTraitsBundle\EventListener\{
 };
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Extension\{Extension, PrependExtensionInterface};
+use Symfony\Component\DependencyInjection\Extension\{
+    Extension,
+    PrependExtensionInterface
+};
 use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
 
 final class EntityTraitsExtension extends Extension implements PrependExtensionInterface
@@ -53,9 +56,10 @@ final class EntityTraitsExtension extends Extension implements PrependExtensionI
         $configuration = new Configuration;
         $config = $this->processConfiguration($configuration, $configs);
 
+        $configDirectory = dirname(__DIR__) . '/Resources/config';
         $loader = new PhpFileLoader(
             $container,
-            new FileLocator(dirname(__DIR__) . '/Resources/config')
+            new FileLocator($configDirectory)
         );
         $loader->load('services.php');
 

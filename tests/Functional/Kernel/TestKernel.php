@@ -47,6 +47,7 @@ final class TestKernel extends Kernel
                 foreach ($container->getDefinitions() as $id => $definition) {
                     if (str_starts_with($id, 'Danilovl\\EntityTraitsBundle\\')) {
                         $definition->setPublic(true);
+
                         if (str_contains($id, '\\Filter\\')) {
                             $definition->setAutowired(false);
                         }
@@ -80,7 +81,7 @@ final class TestKernel extends Kernel
 
     protected function configureContainer(ContainerConfigurator $configurator): void
     {
-        $configurator->extension('framework', [
+        $frameworkConfig = [
             'test' => true,
             'http_method_override' => false,
             'handle_all_throwables' => true,
@@ -88,7 +89,8 @@ final class TestKernel extends Kernel
             'router' => ['utf8' => true],
             'secret' => 'test',
             'validation' => ['email_validation_mode' => 'html5'],
-        ]);
+        ];
+        $configurator->extension('framework', $frameworkConfig);
 
         $configurator->extension('danilovl_entity_traits', $this->bundleConfig);
     }
